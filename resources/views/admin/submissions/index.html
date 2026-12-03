@@ -1,0 +1,72 @@
+{% extends "layouts.admin" %}
+{% from "components.pagination" import pagination %}
+
+{% block content %}
+    <div class="p-6 space-y-6">
+        <div>
+            <h1 class="text-xl font-semibold">Submissions</h1>
+            <p class="text-sm text-zinc-500 mt-0.5">{{ submissions.total }} pending</p>
+        </div>
+
+        <div class="rounded-lg border border-zinc-200 dark:border-zinc-700 overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50">
+                        <th class="text-left px-4 py-3 font-medium">Entry</th>
+                        <th class="text-left px-4 py-3 font-medium hidden sm:table-cell">Category</th>
+                        <th class="text-left px-4 py-3 font-medium hidden sm:table-cell">Submitter</th>
+                        <th class="text-left px-4 py-3 font-medium">Status</th>
+                        <th class="text-left px-4 py-3 font-medium hidden sm:table-cell">Submitted</th>
+                        <th class="px-4 py-3"></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                    {% for submission in submissions.data %}
+                        <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors">
+                            <td class="px-4 py-3">
+                                <div class="font-medium">{{ submission.name }}</div>
+                                <a href="{{ submission.url }}" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-400 hover:text-zinc-600 truncate block max-w-xs">
+                                    {{ submission.url }}
+                                </a>
+                                <p class="text-xs text-zinc-500 mt-1">{{ submission.description }}</p>
+                            </td>
+                            <td class="px-4 py-3 text-zinc-500 text-xs hidden sm:table-cell">
+                                {{ submission.category_label or '-' }}
+                            </td>
+                            <td class="px-4 py-3 text-xs text-zinc-500 hidden sm:table-cell">
+                                {{ submission.submitted_by_email or '-' }}
+                            </td>
+                            <td class="px-4 py-3">
+                                <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium
+                                    {{ {'pending': 'bg-yellow-50 text-yellow-800', 'approved': 'bg-green-50 text-green-800', 'rejected': 'bg-red-50 text-red-800'}[submission.status] }}">
+                                    {{ submission.status }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-xs text-zinc-400 hidden sm:table-cell">
+                                {{ submission.created_at|for_humans }}
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex gap-2 justify-end">
+                                    {% for status, label, color in [("approved", "Approve", "text-green-700 hover:text-green-900"), ("rejected", "Reject", "text-red-600 hover:text-red-800")] if submission.status != status %}
+                                        <form method="POST" action="/admin/submissions/{{ submission.id }}">
+                                            {{ csrf_field() }}
+                                            <input type="hidden" name="_method" value="PATCH">
+                                            <input type="hidden" name="status" value="{{ status }}" />
+                                            <button type="submit" class="text-xs {{ color }} font-medium">{{ label }}</button>
+                                        </form>
+                                    {% endfor %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="px-4 py-8 text-center text-sm text-zinc-400">No submissions yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {{ pagination(submissions) }}
+    </div>
+{% endblock %}

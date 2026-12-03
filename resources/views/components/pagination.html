@@ -1,0 +1,15 @@
+{% macro pagination(paginator) %}
+    {% if paginator.last_page > 1 %}
+        <nav aria-label="Pagination" class="flex flex-wrap gap-1 text-sm">
+            {% for link in paginator.links %}
+                {% if link.url %}
+                    <a href="{{ link.url }}"
+                       class="px-3 py-1 rounded-md border {{ 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900' if link.active else 'border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800' }}"
+                       {% if link.active %}aria-current="page"{% endif %}>{{ link.label|safe }}</a>
+                {% else %}
+                    <span class="px-3 py-1 text-zinc-400">{{ link.label|safe }}</span>
+                {% endif %}
+            {% endfor %}
+        </nav>
+    {% endif %}
+{% endmacro %}

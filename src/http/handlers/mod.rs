@@ -1,1 +1,10 @@
-pub mod welcome;
+pub mod admin;
+pub mod api;
+pub mod api_docs;
+pub mod home;
+pub mod random;
+pub mod session;
+pub mod sitemap;
+pub mod submissions;
+pub mod support;
+pub mod visit;

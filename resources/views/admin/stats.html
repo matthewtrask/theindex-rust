@@ -1,0 +1,82 @@
+{% extends "layouts.admin" %}
+
+{% block content %}
+    <div class="p-4 sm:p-12 max-w-5xl space-y-14">
+        <h1 class="text-2xl font-semibold">Stats</h1>
+
+        <section>
+            <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-5">Visitors</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {% for label, value in [("Today", views_today), ("Last 7 days", views_week), ("All time", views_total)] %}
+                    <div class="rounded-xl border border-zinc-200 dark:border-zinc-700 px-5 py-4">
+                        <p class="text-3xl font-semibold tracking-tight">{{ value|number }}</p>
+                        <p class="text-sm text-zinc-500 mt-1">{{ label }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {% for title, rows, empty in [("Top Pages", top_paths, "No data yet"), ("Top Referrers", top_referrers, "No referrers yet")] %}
+                <section>
+                    <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-5">{{ title }}</h2>
+                    <div class="rounded-xl border border-zinc-200 dark:border-zinc-700 divide-y divide-zinc-100 dark:divide-zinc-800">
+                        {% for row in rows %}
+                            <div class="flex items-center justify-between px-5 py-4">
+                                <span class="font-mono text-sm">{{ row.label }}</span>
+                                <span class="text-sm text-zinc-500 tabular-nums">{{ row.hits|number }}</span>
+                            </div>
+                        {% else %}
+                            <p class="px-5 py-4 text-sm text-zinc-400">{{ empty }}</p>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endfor %}
+        </div>
+
+        <section>
+            <div class="flex items-baseline gap-3 mb-5">
+                <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Coffee Button</h2>
+                <span class="text-xs text-zinc-400">{{ support_clicks_week|number }} in the last 7 days</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {% for label, value in [("Header", support_header), ("Footer", support_footer)] %}
+                    <div class="rounded-xl border border-zinc-200 dark:border-zinc-700 px-5 py-4">
+                        <p class="text-3xl font-semibold tracking-tight">{{ value|number }}</p>
+                        <p class="text-sm text-zinc-500 mt-1">{{ label }} button, all time</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section>
+            <div class="flex items-baseline gap-3 mb-5">
+                <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Clicks</h2>
+                <span class="text-xs text-zinc-400">{{ total_clicks|number }} total</span>
+            </div>
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-700 overflow-hidden overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50">
+                            <th class="text-left px-5 py-4 font-medium">Entry</th>
+                            <th class="text-left px-5 py-4 font-medium hidden sm:table-cell">Category</th>
+                            <th class="text-right px-5 py-4 font-medium">Clicks</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                        {% for entry in entries %}
+                            <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors">
+                                <td class="px-5 py-4">
+                                    <div class="font-medium">{{ entry.name }}</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5 truncate max-w-xs">{{ entry.url }}</div>
+                                </td>
+                                <td class="px-5 py-4 text-zinc-500 hidden sm:table-cell">{{ entry.category }}</td>
+                                <td class="px-5 py-4 text-right font-mono tabular-nums">{{ entry.clicks|number }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+{% endblock %}

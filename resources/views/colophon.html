@@ -1,0 +1,80 @@
+{% extends "layouts.public" %}
+
+{% block content %}
+    <h1 class="text-xl font-semibold tracking-tight mb-6">Colophon</h1>
+
+    <div class="space-y-10 text-sm text-stone-700 dark:text-stone-300 max-w-xl">
+
+        <section>
+            <h2 class="text-xs font-semibold uppercase tracking-widest text-stone-400 mb-4">Framework</h2>
+            <ul class="space-y-3">
+                <li>
+                    <a href="https://laravel.com/rust" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Laravel for Rust</a>
+                    <span class="text-stone-500 dark:text-stone-400"> — full-stack Rust web framework built on Laravel's conventions</span>
+                </li>
+                <li>
+                    <a href="https://github.com/tokio-rs/axum" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Axum</a>
+                    <span class="text-stone-500 dark:text-stone-400"> — HTTP server underneath Laravel for Rust</span>
+                </li>
+                <li>
+                    <a href="https://docs.rs/minijinja" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">MiniJinja</a>
+                    <span class="text-stone-500 dark:text-stone-400"> — Jinja templates for the public site and admin panel</span>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="text-xs font-semibold uppercase tracking-widest text-stone-400 mb-4">Frontend</h2>
+            <ul class="space-y-3">
+                <li>
+                    <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Tailwind CSS</a>
+                    <span class="text-stone-500 dark:text-stone-400"> — utility-first CSS framework</span>
+                </li>
+                <li>
+                    <a href="https://vitejs.dev" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Vite</a>
+                    <span class="text-stone-500 dark:text-stone-400"> — frontend build tool</span>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="text-xs font-semibold uppercase tracking-widest text-stone-400 mb-4">API</h2>
+            <ul class="space-y-3">
+                <li>
+                    <a href="https://scalar.com" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Scalar</a>
+                    <span class="text-stone-500 dark:text-stone-400"> — interactive API documentation from the <a href="/api/openapi.yaml" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">OpenAPI spec</a></span>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="text-xs font-semibold uppercase tracking-widest text-stone-400 mb-4">Testing</h2>
+            <ul class="space-y-3">
+                <li>
+                    <a href="https://doc.rust-lang.org/cargo/commands/cargo-test.html" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">cargo test</a>
+                    <span class="text-stone-500 dark:text-stone-400"> — Rust's built-in test runner, with Laravel's HTTP test helpers</span>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="text-xs font-semibold uppercase tracking-widest text-stone-400 mb-4">Infrastructure</h2>
+            <ul class="space-y-3">
+                <li>
+                    <a href="https://forge.laravel.com" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Laravel Forge</a>
+                    <span class="text-stone-500 dark:text-stone-400"> — server provisioning and deployment</span>
+                </li>
+                <li>
+                    <a href="https://www.postgresql.org" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">PostgreSQL</a>
+                    <span class="text-stone-500 dark:text-stone-400"> — database</span>
+                </li>
+            </ul>
+        </section>
+
+        <p class="text-stone-500 dark:text-stone-400 leading-relaxed">
+            The source code is available on
+            <a href="https://github.com/matthewtrask/theindex.fyi" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">GitHub</a>.
+        </p>
+
+    </div>
+{% endblock %}

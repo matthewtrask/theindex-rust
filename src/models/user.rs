@@ -12,6 +12,8 @@ pub struct User {
     pub email_verified_at: Option<Timestamp>,
     #[serde(skip)]
     pub password: PasswordHash,
+    #[default]
+    pub is_admin: bool,
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
     pub created_at: Timestamp,
@@ -31,7 +33,7 @@ impl UserFactory {
         })
     }
 
-    pub fn unverified(self) -> Self {
-        self.state(|user, _| user.email_verified_at(None::<Timestamp>))
+    pub fn admin(self) -> Self {
+        self.state(|user, _| user.is_admin(true))
     }
 }

@@ -1,0 +1,90 @@
+{% extends "layouts.public" %}
+
+{% block content %}
+    <div class="mb-8">
+        <h1 class="text-2xl font-semibold tracking-tight mb-2">The index of indexes.</h1>
+        <p class="text-stone-500 dark:text-stone-400 text-sm leading-relaxed max-w-xl">
+            A maintained, canonical meta-index of indie web and small web index sites.
+            {{ entry_count }} entries across {{ categories|length }} categories.
+            Unless noted, each index accepts submissions.
+        </p>
+        <a href="/random" class="mt-4 inline-flex items-center gap-1.5 rounded-full border border-teal-600 dark:border-teal-500 bg-teal-50 dark:bg-teal-900/20 hover:bg-teal-100 dark:hover:bg-teal-900/40 text-teal-800 dark:text-teal-300 px-3 py-1 text-sm font-medium transition-colors">
+            <span aria-hidden="true">🎲</span> Take me to a random index
+        </a>
+    </div>
+
+    {% set inactive_filter = 'border-stone-300 dark:border-stone-600 text-stone-500 dark:text-stone-400 hover:border-stone-400 dark:hover:border-stone-500 hover:text-stone-700 dark:hover:text-stone-200' %}
+
+    <nav aria-label="Filter by category" class="flex flex-wrap gap-2 mb-10">
+        <a
+            href="/"
+            class="text-xs px-2.5 py-1 rounded-full border transition-colors
+                {{ inactive_filter if active else 'bg-stone-800 dark:bg-stone-200 text-white dark:text-stone-900 border-stone-800 dark:border-stone-200' }}"
+            {% if not active %}aria-current="true"{% endif %}
+        >All</a>
+        {% for category in categories %}
+            <a
+                href="/?category={{ category.value }}"
+                class="text-xs px-2.5 py-1 rounded-full border transition-colors
+                    {{ category.active_filter_class if active == category.value else inactive_filter }}"
+                {% if active == category.value %}aria-current="true"{% endif %}
+            >{{ category.label }}</a>
+        {% endfor %}
+    </nav>
+
+    <div class="space-y-14">
+        {% for group in groups if group.entries %}
+            {% set category = group.category %}
+            <section aria-labelledby="category-{{ category.value }}">
+                <div class="mb-5">
+                    <h2 id="category-{{ category.value }}" class="text-xs font-semibold uppercase tracking-widest {{ category.label_class }} mb-1">{{ category.label }}</h2>
+                    <p class="text-xs text-stone-500 dark:text-stone-400">{{ category.description }}</p>
+                </div>
+
+                <ul class="divide-y divide-stone-100 dark:divide-stone-800">
+                    {% for entry in group.entries %}
+                        <li class="py-3 flex items-start justify-between gap-4">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <a
+                                        href="/visit/{{ entry.slug|urlencode }}"
+                                        class="font-medium text-sm {{ category.link_hover_class }} transition-colors"
+                                        rel="noopener noreferrer"
+                                    >{{ entry.name }}</a>
+
+                                    {% if entry.is_new %}
+                                        <span class="text-xs px-1.5 py-0.5 rounded-full font-medium bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300">new</span>
+                                    {% endif %}
+
+                                    {% if entry.language and entry.language != "en" %}
+                                        <span class="text-xs px-1.5 py-0.5 rounded-full bg-stone-200 dark:bg-stone-700 text-stone-600 dark:text-stone-300">{{ entry.language_name }}</span>
+                                    {% endif %}
+
+                                    {% if entry.status != "active" %}
+                                        <span class="inline-flex items-center gap-1 text-xs px-1.5 py-0.5 rounded-full font-medium
+                                            {{ 'bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400' if entry.status == 'inactive' else 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400' }}">
+                                            <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full inline-block
+                                                {{ 'bg-yellow-500' if entry.status == 'inactive' else 'bg-red-500' }}"></span>
+                                            {{ entry.status|capitalize }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">{{ entry.description }}</p>
+                            </div>
+
+                            {% if not entry.accepts_submissions %}
+                                <div class="shrink-0">
+                                    <span class="text-xs bg-stone-200 dark:bg-stone-700 text-stone-600 dark:text-stone-300 px-1.5 py-0.5 rounded-full">no submissions</span>
+                                </div>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endfor %}
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-stone-100 dark:border-stone-800 text-sm text-stone-400 dark:text-stone-500">
+        Know one that's missing? <a href="/submit" class="text-teal-700 dark:text-teal-400 hover:text-teal-900 dark:hover:text-teal-300 transition-colors underline underline-offset-2">Suggest an entry.</a>
+    </div>
+{% endblock %}

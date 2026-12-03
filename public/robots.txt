@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /visit/
+Disallow: /support/
+Disallow: /random
+Sitemap: https://theindex.fyi/sitemap.xml

@@ -1,8 +1,10 @@
 use laravel::prelude::*;
-use serde_json::json;
+
+use crate::http::handlers::api::indexes;
 
 pub fn routes(route: &mut Router) {
-    route.get("/version", async || Json(json!({ "laravel": laravel::VERSION })));
+    route.get("/indexes", indexes::index);
+    route.get("/indexes/{slug}", indexes::show);
 
     route.fallback(async || laravel::abort(404));
 }

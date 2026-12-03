@@ -1,0 +1,90 @@
+{% extends "layouts.admin" %}
+
+{% set field_class = "w-full rounded-md border border-zinc-300 dark:border-zinc-600 px-3 py-2 text-sm bg-white dark:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-400" %}
+
+{% block content %}
+    <div class="p-6 max-w-xl space-y-6">
+        <div>
+            <a href="/admin/indexes" class="text-sm text-zinc-500 hover:text-zinc-900 transition-colors">← Entries</a>
+            <h1 class="text-xl font-semibold mt-2">{{ index.name }}</h1>
+        </div>
+
+        {% if errors %}
+            <div role="alert" class="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">
+                <ul class="list-disc pl-4">
+                    {% for field, messages in errors|items %}
+                        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form method="POST" action="/admin/indexes/{{ index.id }}" class="space-y-4">
+            {{ csrf_field() }}
+            <input type="hidden" name="_method" value="PATCH">
+
+            <div>
+                <label for="name" class="block text-sm font-medium mb-1.5">Name</label>
+                <input type="text" id="name" name="name" value="{{ old("name", index.name) }}" required class="{{ field_class }}" />
+            </div>
+
+            <div>
+                <label for="url" class="block text-sm font-medium mb-1.5">URL</label>
+                <input type="url" id="url" name="url" value="{{ old("url", index.url) }}" required class="{{ field_class }}" />
+            </div>
+
+            <div>
+                <label for="description" class="block text-sm font-medium mb-1.5">Description</label>
+                <input type="text" id="description" name="description" value="{{ old("description", index.description) }}" required maxlength="500" class="{{ field_class }}" />
+            </div>
+
+            <div>
+                <label for="category" class="block text-sm font-medium mb-1.5">Category</label>
+                <select id="category" name="category" required class="{{ field_class }}">
+                    {% for category in categories %}
+                        <option value="{{ category.value }}" {% if old("category", index.category) == category.value %}selected{% endif %}>
+                            {{ category.label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="language" class="block text-sm font-medium mb-1.5">Language</label>
+                <select id="language" name="language" class="{{ field_class }}">
+                    <option value="">Unknown / English</option>
+                    {% for language in languages %}
+                        <option value="{{ language.code }}" {% if old("language", index.language) == language.code %}selected{% endif %}>
+                            {{ language.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="status" class="block text-sm font-medium mb-1.5">Status</label>
+                <select id="status" name="status" required class="{{ field_class }}">
+                    {% for status in ["active", "inactive", "dead"] %}
+                        <option value="{{ status }}" {% if old("status", index.status) == status %}selected{% endif %}>
+                            {{ status|capitalize }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <input type="checkbox" id="accepts_submissions" name="accepts_submissions" value="1"
+                    {% if old("accepts_submissions", index.accepts_submissions) %}checked{% endif %}
+                    class="rounded border-zinc-300" />
+                <label for="accepts_submissions" class="text-sm">Accepts submissions</label>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit"
+                    class="rounded-md bg-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 transition-colors">
+                    Save changes
+                </button>
+            </div>
+        </form>
+    </div>
+{% endblock %}
